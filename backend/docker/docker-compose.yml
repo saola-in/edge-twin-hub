@@ -1,0 +1,15 @@
+version: "3.9"
+
+services:
+  device-registry:
+    build:
+      context: ../services/device-registry
+      dockerfile: Dockerfile
+    environment:
+      - PORT=8080
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+
+  # dashboard will be added later; for now run it separately from dashboard/web
+
